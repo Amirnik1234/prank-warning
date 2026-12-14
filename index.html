@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Warning</title>
+<style>
+body {
+  background: #100510;
+  color: #ff4545;
+  font-family: Tahoma, sans-serif;
+  text-align: center;
+  padding-top: 100px;
+}
+h1 { font-size: 30px; }
+#timer { font-size: 75px; margin: 35px; }
+button {
+  background: #ff3155;
+  color: white;
+  border: 0;
+  padding: 18px 35px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+<h1>⚠ SYSTEM WARNING ⚠</h1>
+<p>آماده‌ای برای یک شوخی؟ 😂</p>
+<div id="timer">10</div>
+<button onclick="reveal()">شروع شوخی 😈</button>
+<p id="result"></p>
+
+<script>
+let count = 10;
+const timer = document.getElementById("timer");
+
+const countdown = setInterval(() => {
+  count--;
+  timer.textContent = count;
+
+  if (count <= 0) {
+    clearInterval(countdown);
+    timer.textContent = "😂";
+    document.getElementById("result").textContent =
+      "گرفتیمت! گوشی کاملاً سالمه 😎";
+  }
+}, 1000);
+
+function reveal() {
+  clearInterval(countdown);
+  timer.textContent = "😂";
+  document.getElementById("result").textContent =
+    "شوخی بود رفیق! گوشی‌ات سالمه ❤️";
+}
+</script>
+</body>
+</html>
