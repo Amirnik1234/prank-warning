@@ -2,72 +2,117 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>System Warning</title>
-
 <style>
 body {
-  background: #080817;
-  color: #ff3155;
+  background: #080808;
+  color: red;
   font-family: Tahoma, sans-serif;
   text-align: center;
-  padding-top: 100px;
+  padding: 50px 15px;
+  transition: 1s;
 }
-h1 { font-size: 35px; }
-#timer { font-size: 75px; margin: 35px; }
+h1 { font-size: 32px; }
+#timer {
+  font-size: 65px;
+  font-weight: bold;
+  margin: 25px;
+}
+#message {
+  font-size: 22px;
+  margin: 20px;
+}
 button {
-  background: #ff3155;
-  color: white;
+  padding: 15px 35px;
+  font-size: 20px;
   border: 0;
-  padding: 18px 35px;
-  border-radius: 12px;
-  font-size: 18px;
+  border-radius: 10px;
   cursor: pointer;
+}
+.green-mode {
+  background: #001500;
+  color: lime;
+}
+.shaking {
+  animation: shake 0.15s 5;
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
 }
 </style>
 </head>
 
 <body>
-
-<h1>⚠ SYSTEM WARNING ⚠</h1>
-<p>😂 آماده‌ای برای یک شوخی؟</p>
-
+<h1 id="title">⚠️ SYSTEM WARNING ⚠️</h1>
+<p id="message">برای شروع روی دکمه بزن!</p>
 <div id="timer">😈</div>
-
-<button id="start" onclick="startPrank()">
-شروع شوخی 😈
-</button>
-
-<p id="result"></p>
+<button id="start" onclick="startPrank()">شروع 😈</button>
 
 <script>
-let interval;
+function vibrate(pattern) {
+  if ("vibrate" in navigator) {
+    navigator.vibrate(pattern);
+  }
+}
 
 function startPrank() {
-  clearInterval(interval);
-
-  let count = 10;
+  const title = document.getElementById("title");
+  const message = document.getElementById("message");
   const timer = document.getElementById("timer");
-  const result = document.getElementById("result");
   const button = document.getElementById("start");
 
   button.disabled = true;
-  result.textContent = "";
-  timer.textContent = count;
+  button.style.display = "none";
 
-  interval = setInterval(function() {
-    count--;
-    timer.textContent = count;
+  vibrate([150, 80, 150]);
 
-    if (count <= 0) {
-      clearInterval(interval);
-      timer.textContent = "😂";
-      result.textContent = "گول خوردی! شوخی بود ❤️";
-      button.disabled = false;
+  let seconds = 10;
+  timer.innerText = seconds;
+
+  const firstCountdown = setInterval(function() {
+    seconds--;
+    timer.innerText = seconds;
+
+    if (seconds <= 0) {
+      clearInterval(firstCountdown);
+
+      title.innerText = "🚨 هک شدی! 🚨";
+      message.innerText = "در حال بررسی سیستم...";
+      document.body.classList.add("shaking");
+      vibrate([200, 100, 200]);
+
+      setTimeout(function() {
+        document.body.classList.remove("shaking");
+
+        title.innerText = "⚠️ هشدار امنیتی ⚠️";
+        message.innerText = "دارم اطلاعات گوشیتو می‌دزدم 😈";
+        seconds = 10;
+        timer.innerText = seconds;
+
+        const secondCountdown = setInterval(function() {
+          seconds--;
+          timer.innerText = seconds;
+
+          if (seconds <= 0) {
+            clearInterval(secondCountdown);
+
+            title.innerText = "😂 شوخی کردم!";
+            message.innerText = "گوشی کاملاً سالمه ❤️ هیچ اطلاعاتی دریافت یا ارسال نشد.";
+            timer.innerText = "0";
+
+            document.body.classList.add("green-mode");
+            navigator.vibrate([100, 70, 100]);
+          }
+        }, 1000);
+      }, 1000);
     }
   }, 1000);
 }
 </script>
-
 </body>
 </html>
