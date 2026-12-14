@@ -33,26 +33,29 @@ button {
 
 <script>
 let count = 10;
-const timer = document.getElementById("timer");
+let countdown = null;
 
-const countdown = setInterval(() => {
-  count--;
+function startPrank() {
+  if (countdown !== null) return;
+
+  count = 10;
+
+  const timer = document.getElementById("timer");
+  const result = document.getElementById("result");
+
+  result.textContent = "";
   timer.textContent = count;
 
-  if (count <= 0) {
-    clearInterval(countdown);
-    timer.textContent = "😂";
-    document.getElementById("result").textContent =
-      "گرفتیمت! گوشی کاملاً سالمه 😎";
-  }
-}, 1000);
+  countdown = setInterval(() => {
+    count--;
+    timer.textContent = count;
 
-function reveal() {
-  clearInterval(countdown);
-  timer.textContent = "😂";
-  document.getElementById("result").textContent =
-    "شوخی بود رفیق! گوشی‌ات سالمه ❤️";
+    if (count <= 0) {
+      clearInterval(countdown);
+      countdown = null;
+      timer.textContent = "😂";
+      result.textContent =
+        "گرفتیمت! 😂 گوشی کاملاً سالمه ❤️";
+    }
+  }, 1000);
 }
-</script>
-</body>
-</html>
