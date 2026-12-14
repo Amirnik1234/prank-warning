@@ -4,15 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>System Warning</title>
+
 <style>
 body {
-  background: #100510;
-  color: #ff4545;
+  background: #080817;
+  color: #ff3155;
   font-family: Tahoma, sans-serif;
   text-align: center;
   padding-top: 100px;
 }
-h1 { font-size: 30px; }
+h1 { font-size: 35px; }
 #timer { font-size: 75px; margin: 35px; }
 button {
   background: #ff3155;
@@ -21,41 +22,52 @@ button {
   padding: 18px 35px;
   border-radius: 12px;
   font-size: 18px;
+  cursor: pointer;
 }
 </style>
 </head>
+
 <body>
+
 <h1>⚠ SYSTEM WARNING ⚠</h1>
-<p>آماده‌ای برای یک شوخی؟ 😂</p>
-<button onclick="startPrank()">شروع شوخی 😈</button>
-<button onclick="reveal()">شروع شوخی 😈</button>
+<p>😂 آماده‌ای برای یه کاری ؟</p>
+
+<div id="timer">😈</div>
+
+<button id="start" onclick="startPrank()">
+شروع 😈
+</button>
+
 <p id="result"></p>
 
 <script>
-let count = 10;
-let countdown = null;
+let interval;
 
 function startPrank() {
-  if (countdown !== null) return;
+  clearInterval(interval);
 
-  count = 10;
-
+  let count = 10;
   const timer = document.getElementById("timer");
   const result = document.getElementById("result");
+  const button = document.getElementById("start");
 
+  button.disabled = true;
   result.textContent = "";
   timer.textContent = count;
 
-  countdown = setInterval(() => {
+  interval = setInterval(function() {
     count--;
     timer.textContent = count;
 
     if (count <= 0) {
-      clearInterval(countdown);
-      countdown = null;
+      clearInterval(interval);
       timer.textContent = "😂";
-      result.textContent =
-        "گرفتیمت! 😂 گوشی کاملاً سالمه ❤️";
+      result.textContent = "گول خوردی! شوخی بود ❤️";
+      button.disabled = false;
     }
   }, 1000);
 }
+</script>
+
+</body>
+</html>
